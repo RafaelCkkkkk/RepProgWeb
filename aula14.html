@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Produtos</title>
+    <style>
+        .card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 8px;
+            display: inline-block;
+            width: 200px;
+        }
+        .escondido {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="btnFiltrar">Mostrar só eletrônicos</button>
+    <button id="btnLimpar">Limpar</button>
+
+    <div id="container"></div>
+
+    <script>
+        const produtos = [
+            { nome: "Smartphone", preco: 2500, categoria: "Eletrônicos" },
+            { nome: "Notebook", preco: 4500, categoria: "Eletrônicos" },
+            { nome: "Cadeira Gamer", preco: 1200, categoria: "Móveis" },
+            { nome: "Fone de Ouvido", preco: 300, categoria: "Eletrônicos" },
+            { nome: "Mesa de Escritório", preco: 800, categoria: "Móveis" }
+        ];
+
+        const container = document.getElementById('container');
+        const btnFiltrar = document.getElementById('btnFiltrar');
+        const btnLimpar = document.getElementById('btnLimpar');
+
+        function renderizarCards() {
+            produtos.forEach(produto => {
+                const card = document.createElement('div');
+                card.classList.add('card');
+                // Atribui a categoria como uma classe para facilitar o filtro
+                card.classList.add(produto.categoria.toLowerCase());
+                
+                card.innerHTML = `
+                    <h3>${produto.nome}</h3>
+                    <p>Preço: R$ ${produto.preco.toFixed(2)}</p>
+                    <small>Categoria: ${produto.categoria}</small>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        btnFiltrar.addEventListener('click', () => {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                if (!card.classList.contains('eletrônicos')) {
+                    card.classList.toggle('escondido');
+                }
+            });
+        });
+
+        btnLimpar.addEventListener('click', () => {
+            container.innerHTML = '';
+        });
+
+        // Inicia a página com os cards
+        renderizarCards();
+    </script>
+
+</body>
+</html>
